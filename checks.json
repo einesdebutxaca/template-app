@@ -1,0 +1,7 @@
+{
+	"items": [
+		{ "author": "marta", "type": "add-item", "payload": { "text": "pomes" } },
+		{ "author": "joan", "type": "add-item", "payload": { "text": "   " }, "refused": true },
+		{ "author": "joan", "type": "add-item", "payload": { "text": 3 }, "refused": true }
+	]
+}
