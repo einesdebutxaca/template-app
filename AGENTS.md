@@ -1,7 +1,7 @@
 # This tool is an app
 
 Start with https://einesdebutxaca.cat/agents.md: what an eina de butxaca is,
-its files and rules, the tool API, the preview, and how to publish it. This
+its files and rules, the tool API, and how to check and publish it. This
 file says how this kind of tool is built.
 
 Lists, trackers and everyday tools with a top navbar, built for a phone
