@@ -2,7 +2,7 @@ import { createOperation, topic } from './__api.js';
 import { ops } from './lib/logs.js';
 import { reactive, watcher } from './lib/signalium.js';
 
-new Framework7({ el: '#app', theme: 'auto', darkMode: 'auto' });
+const app = new Framework7({ el: '#app', theme: 'auto', darkMode: 'auto' });
 
 const manifest = await (await fetch('manifest.json')).json();
 document.title = manifest.name;
