@@ -69,8 +69,11 @@ Patterns this template shows, to reuse:
 - **Inputs stay out of what redraws**: redrawing replaces the list's nodes,
   so an input inside it would lose what is being typed. Keep forms in
   popups, sheets or dialogs.
-- **`checks.json`** plays each rule, what it accepts and what it refuses.
-  Add steps for every operation type you add.
+- **References are marked in the schemas**: a field that holds the hash of
+  another operation says which type with `"refersTo"` (`item` in
+  `check-item`, `edit-item` and `remove-item` refers to `add-item`), so the
+  checker can try each rule with references that point at the right type,
+  the wrong type and nothing. Mark every such field you add.
 
 ## The look: Framework7 for everything
 

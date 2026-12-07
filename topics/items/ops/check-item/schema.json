@@ -4,7 +4,7 @@
 	"examples": [{ "item": "a1b2c3", "done": true }],
 	"additionalProperties": false,
 	"properties": {
-		"item": { "type": "string", "minLength": 1, "maxLength": 128 },
+		"item": { "type": "string", "minLength": 1, "maxLength": 128, "refersTo": "add-item" },
 		"done": { "type": "boolean" }
 	}
 }
