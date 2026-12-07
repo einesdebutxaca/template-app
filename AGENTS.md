@@ -74,6 +74,9 @@ Patterns this template shows, to reuse:
   `check-item`, `edit-item` and `remove-item` refers to `add-item`), so the
   checker can try each rule with references that point at the right type,
   the wrong type and nothing. Mark every such field you add.
+- **`checks.json`** says what this tool means each rule to do: steps it must
+  accept and steps it must refuse (such as someone else editing your item). The checker plays them
+  too. Add steps for every operation type you add.
 
 ## The look: Framework7 for everything
 
