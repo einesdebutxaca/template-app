@@ -45,7 +45,13 @@ of its components. So:
   `--f7-text-color`, …), never written by hand, so dark mode keeps working. To
   give the tool its own accent, pass `colors: { primary: '#…' }` to
   `new Framework7` and nothing else.
-- Icons: inline SVG in `item-media` or buttons, sized like Framework7's.
+- Icons: Framework7's icon fonts are in `lib/` and loaded, so write icons as
+  Framework7's docs do, one per theme:
+  `<i class="icon f7-icons if-not-md">xmark</i><i class="icon material-icons md-only">close</i>`.
+  The text inside is the icon's name in that font, in English: never a word
+  for people such as "tancar", which shows as text. Names are listed at
+  https://framework7.io/icons/ (f7-icons) and https://fonts.google.com/icons
+  (material-icons). A button with only an icon needs an `aria-label`.
 - `style.css` is only for what Framework7 has no component for, such as the
   board of a game or a chart, and for small layout touches (a gap, a width).
   If it grows past a few rules, look for the component you missed.
