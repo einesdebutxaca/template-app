@@ -8,20 +8,69 @@ file says how this kind of tool is built.
 Lists, trackers and everyday tools with a top navbar, built for a phone
 screen first.
 
+## This tool
+
+Rewrite this section for the tool you make, and keep it true: it is what the
+next agent reads to change the tool without breaking its data.
+
+A shared list. One public topic, `topic('items')`:
+
+- `add-item` `{ text }`: anyone adds an item.
+- `edit-item` `{ item, text }`: `item` is the hash of the `add-item`. Only
+  its author may.
+- `remove-item` `{ item }`: only the item's author may.
+- `check-item` `{ item, done }`: anyone ticks an item or unticks it; the
+  latest one counts.
+- `set-name` `{ name }`: the name others see next to what you add; your
+  latest one counts.
+
 ## How it is built
 
 - **Framework7** (core, no framework on top) gives the look. It is loaded as
   the global `Framework7` from `lib/framework7-bundle.min.js`, with
   `lib/framework7-bundle.min.css`. See "The look" below.
-- **Signalium** (`lib/signalium.js`) holds state: `signal(value)` for something
-  that changes, `reactive(() => …)` for what is worked out from signals, and
-  `watcher(() => …)` with `addListener` to redraw when the result changes.
+- **Signalium** (`lib/signalium.js`) holds state: `signal(value)` for
+  something that changes, such as the open tab, and `reactive(() => …)` for
+  what is worked out from signals.
 - `lib/logs.js` exports `ops(topicId)`: a reactive function returning every
-  operation of a topic, from all authors, in an order that is the same on every
-  device. `logs(topicId)` gives the same data as one log per author. Derive what
-  the screen shows from them with `reactive`; never keep a second copy.
+  operation of a topic, from all authors, in an order that is the same on
+  every device, built on the tool API's `subscribeLogs`. `logs(topicId)`
+  gives the same data as one log per author. Derive what the screen shows
+  from them; never keep a second copy.
+- `lib/ui.js`: `el(tag, className, ...children)` builds DOM nodes (strings
+  become text, never markup), and
+  `drawWhenChanged(compute, draw)` calls `draw` now and whenever `compute`'s
+  result changes.
 - `lib/sandbox.js` must load before Framework7. Leave it as it is.
 - Never edit the files in `lib/` other than adding your own.
+
+## Shape of `app.js`
+
+1. Start Framework7, and get `me()` and the topic with `topic('items')`.
+2. `ops(topic)` → `reactive` state: one pass over the operations, in order,
+   building a map by hash. An `add-*` puts an entry in; the operations about
+   it (`edit-*`, `remove-*`, …) find it by the hash in their payload and change
+   it. Ignore those whose entry is missing: it was removed.
+3. `drawWhenChanged` redraws the list from that state.
+4. Event handlers call `write`, which calls `createOperation` and shows a
+   toast if it fails, and nothing else: the screen changes when the new
+   operation comes back through the log.
+
+Patterns this template shows, to reuse:
+
+- **Only the author may change something**: the rule looks the item up and
+  compares authors (`topics/items/ops/edit-item/validate.js`). Put such
+  checks in the rules, never only in `app.js`: anyone can write to a public
+  topic, and only the rules hold for everyone.
+- **Names**: the app keeps none. A `set-name` operation, a `reactive` map of
+  the latest name per author, and "tu" for whoever `me()` is.
+- **Adding and editing in one popup**, opened from the `+` button or from a
+  row's swipeout, which only the author's rows have.
+- **Inputs stay out of what redraws**: redrawing replaces the list's nodes,
+  so an input inside it would lose what is being typed. Keep forms in
+  popups, sheets or dialogs.
+- **`checks.json`** plays each rule, what it accepts and what it refuses.
+  Add steps for every operation type you add.
 
 ## The look: Framework7 for everything
 
@@ -52,17 +101,9 @@ of its components. So:
   for people such as "tancar", which shows as text. Names are listed at
   https://framework7.io/icons/ (f7-icons) and https://fonts.google.com/icons
   (material-icons). A button with only an icon needs an `aria-label`.
+  In a `fab`, Framework7 takes a second `<i>` for its open state and hides
+  it, so wrap each theme's icon in its own span:
+  `<span class="if-not-md"><i class="icon f7-icons">plus</i></span><span class="md-only"><i class="icon material-icons">add</i></span>`.
 - `style.css` is only for what Framework7 has no component for, such as the
   board of a game or a chart, and for small layout touches (a gap, a width).
   If it grows past a few rules, look for the component you missed.
-
-## Shape of `app.js`
-
-1. Start Framework7.
-2. Get the shared topic with `topic('items')`.
-3. `ops(topic)` → `reactive` state → a function that redraws the list.
-4. Event handlers call `createOperation` and nothing else: the screen changes
-   when the new operation comes back through the log.
-
-Build DOM nodes with `document.createElement` and `textContent`, never by
-joining strings into `innerHTML`: what people type must not become markup.
