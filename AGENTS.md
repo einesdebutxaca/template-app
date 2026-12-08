@@ -69,14 +69,14 @@ Patterns this template shows, to reuse:
 - **Inputs stay out of what redraws**: redrawing replaces the list's nodes,
   so an input inside it would lose what is being typed. Keep forms in
   popups, sheets or dialogs.
-- **References are marked in the schemas**: a field that holds the hash of
-  another operation says which type with `"refersTo"` (`item` in
-  `check-item`, `edit-item` and `remove-item` refers to `add-item`), so the
-  checker can try each rule with references that point at the right type,
-  the wrong type and nothing. Mark every such field you add.
-- **`checks.json`** says what this tool means each rule to do: steps it must
-  accept and steps it must refuse (such as someone else editing your item). The checker plays them
-  too. Add steps for every operation type you add.
+- **A rule checks what it refers to**: `item` in `check-item`, `edit-item`
+  and `remove-item` holds the hash of an `add-item`, so each rule looks it up
+  with `ctx.get` and refuses when it is missing or of another type. The
+  check tries every rule with references to the wrong type and to nothing.
+- **`scenarios.json`** says what this tool means each rule to do: steps it
+  must accept and steps it must refuse (such as someone else editing your
+  item). The app plays them before installing the tool, and refuses it if
+  one goes the other way. Add steps for every operation type you add.
 
 ## The look: Framework7 for everything
 
