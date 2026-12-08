@@ -41,7 +41,11 @@ A shared list. One public topic, `topic('items')`:
   become text, never markup), and
   `drawWhenChanged(compute, draw)` calls `draw` now and whenever `compute`'s
   result changes.
-- `lib/sandbox.js` must load before Framework7. Leave it as it is.
+- `lib/sandbox.js` must load before Framework7: tools run in a sandbox where
+  reading `navigator.serviceWorker` throws, and Framework7 reads it as it
+  starts. Leave it as it is.
+- **No `alert()`, `prompt()` or `confirm()`.** In that sandbox they do
+  nothing: ask with `app.dialog`.
 - Never edit the files in `lib/` other than adding your own.
 
 ## Shape of `app.js`
